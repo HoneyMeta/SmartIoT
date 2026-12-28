@@ -1,0 +1,20 @@
+{
+  "format": "smartiot.product.v1",
+  "product": {
+    "name": "开发板接入示例",
+    "key": "demo_board",
+    "nodeType": "direct",
+    "transport": "mqtt",
+    "codec": "json",
+    "authMode": "device",
+    "offlineS": 180
+  },
+  "tsl": {
+    "properties": [
+      { "id": "sw", "name": "测试开关", "type": "bool", "write": true, "monitor": true },
+      { "id": "uptime", "name": "运行时间", "type": "int", "unit": "s", "monitor": true }
+    ],
+    "services": [],
+    "events": []
+  }
+}

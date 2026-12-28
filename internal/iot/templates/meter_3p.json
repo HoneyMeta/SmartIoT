@@ -1,0 +1,244 @@
+{
+ "key": "meter_3p",
+ "name": "三相电力仪表（Modbus）",
+ "category": "能源",
+ "desc": "三相多功能电力仪表，RS485 接入。不同厂家寄存器不同，请按说明书核对。",
+ "sort": 80,
+ "format": "smartiot.product.v1",
+ "product": {
+  "nodeType": "direct",
+  "transport": "modbus",
+  "codec": "points",
+  "authMode": "device",
+  "offlineS": 180,
+  "network": "rs485"
+ },
+ "tsl": {
+  "properties": [
+   {
+    "id": "ua",
+    "name": "A 相电压",
+    "type": "float",
+    "unit": "V",
+    "digits": 1,
+    "chart": true,
+    "monitor": true
+   },
+   {
+    "id": "ub",
+    "name": "B 相电压",
+    "type": "float",
+    "unit": "V",
+    "digits": 1,
+    "chart": true,
+    "monitor": false
+   },
+   {
+    "id": "uc",
+    "name": "C 相电压",
+    "type": "float",
+    "unit": "V",
+    "digits": 1,
+    "chart": true,
+    "monitor": false
+   },
+   {
+    "id": "ia",
+    "name": "A 相电流",
+    "type": "float",
+    "unit": "A",
+    "digits": 3,
+    "chart": true,
+    "monitor": true
+   },
+   {
+    "id": "ib",
+    "name": "B 相电流",
+    "type": "float",
+    "unit": "A",
+    "digits": 3,
+    "chart": true,
+    "monitor": false
+   },
+   {
+    "id": "ic",
+    "name": "C 相电流",
+    "type": "float",
+    "unit": "A",
+    "digits": 3,
+    "chart": true,
+    "monitor": false
+   },
+   {
+    "id": "p",
+    "name": "总有功功率",
+    "type": "float",
+    "unit": "kW",
+    "digits": 3,
+    "chart": true,
+    "monitor": true
+   },
+   {
+    "id": "q",
+    "name": "总无功功率",
+    "type": "float",
+    "unit": "kvar",
+    "digits": 3,
+    "chart": false,
+    "monitor": false
+   },
+   {
+    "id": "pf",
+    "name": "功率因数",
+    "type": "float",
+    "digits": 3,
+    "chart": false,
+    "monitor": false
+   },
+   {
+    "id": "f",
+    "name": "频率",
+    "type": "float",
+    "unit": "Hz",
+    "digits": 2,
+    "chart": false,
+    "monitor": false
+   },
+   {
+    "id": "ep",
+    "name": "有功电量",
+    "type": "float",
+    "unit": "kWh",
+    "digits": 2,
+    "chart": true,
+    "monitor": true
+   }
+  ],
+  "services": [],
+  "events": []
+ },
+ "scripts": [],
+ "points": [
+  {
+   "ident": "ua",
+   "addr": "ir:0",
+   "dataType": "float32",
+   "scale": 1,
+   "writable": false,
+   "periodS": 30,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "ub",
+   "addr": "ir:2",
+   "dataType": "float32",
+   "scale": 1,
+   "writable": false,
+   "periodS": 30,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "uc",
+   "addr": "ir:4",
+   "dataType": "float32",
+   "scale": 1,
+   "writable": false,
+   "periodS": 30,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "ia",
+   "addr": "ir:6",
+   "dataType": "float32",
+   "scale": 1,
+   "writable": false,
+   "periodS": 30,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "ib",
+   "addr": "ir:8",
+   "dataType": "float32",
+   "scale": 1,
+   "writable": false,
+   "periodS": 30,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "ic",
+   "addr": "ir:10",
+   "dataType": "float32",
+   "scale": 1,
+   "writable": false,
+   "periodS": 30,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "p",
+   "addr": "ir:12",
+   "dataType": "float32",
+   "scale": 0.001,
+   "writable": false,
+   "periodS": 30,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "q",
+   "addr": "ir:14",
+   "dataType": "float32",
+   "scale": 0.001,
+   "writable": false,
+   "periodS": 30,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "pf",
+   "addr": "ir:16",
+   "dataType": "float32",
+   "scale": 1,
+   "writable": false,
+   "periodS": 30,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "f",
+   "addr": "ir:18",
+   "dataType": "float32",
+   "scale": 1,
+   "writable": false,
+   "periodS": 30,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "ep",
+   "addr": "ir:20",
+   "dataType": "float32",
+   "scale": 1,
+   "writable": false,
+   "periodS": 300,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  }
+ ]
+}

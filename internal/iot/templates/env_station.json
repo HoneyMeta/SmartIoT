@@ -1,0 +1,175 @@
+{
+ "key": "env_station",
+ "name": "环境监测站（Modbus）",
+ "category": "环境",
+ "desc": "RS485 传感器经 DTU 或串口服务器接入。寄存器地址是常见写法，请按传感器说明书核对。",
+ "sort": 60,
+ "format": "smartiot.product.v1",
+ "product": {
+  "nodeType": "direct",
+  "transport": "modbus",
+  "codec": "points",
+  "authMode": "device",
+  "offlineS": 180,
+  "network": "cell"
+ },
+ "tsl": {
+  "properties": [
+   {
+    "id": "temp",
+    "name": "空气温度",
+    "type": "float",
+    "unit": "℃",
+    "digits": 1,
+    "chart": true,
+    "monitor": true
+   },
+   {
+    "id": "hum",
+    "name": "空气湿度",
+    "type": "float",
+    "unit": "%RH",
+    "digits": 1,
+    "chart": true,
+    "monitor": true
+   },
+   {
+    "id": "pm25",
+    "name": "PM2.5",
+    "type": "int",
+    "unit": "μg/m³",
+    "chart": true,
+    "monitor": true
+   },
+   {
+    "id": "pm10",
+    "name": "PM10",
+    "type": "int",
+    "unit": "μg/m³",
+    "chart": true
+   },
+   {
+    "id": "noise",
+    "name": "噪声",
+    "type": "float",
+    "unit": "dB",
+    "digits": 1,
+    "chart": true
+   },
+   {
+    "id": "windSpeed",
+    "name": "风速",
+    "type": "float",
+    "unit": "m/s",
+    "digits": 1,
+    "chart": true
+   },
+   {
+    "id": "windDir",
+    "name": "风向",
+    "type": "int",
+    "unit": "°"
+   },
+   {
+    "id": "pressure",
+    "name": "气压",
+    "type": "float",
+    "unit": "kPa",
+    "digits": 1
+   }
+  ],
+  "services": [],
+  "events": []
+ },
+ "scripts": [],
+ "points": [
+  {
+   "ident": "hum",
+   "addr": "hr:500",
+   "dataType": "uint16",
+   "scale": 0.1,
+   "writable": false,
+   "periodS": 30,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "temp",
+   "addr": "hr:501",
+   "dataType": "int16",
+   "scale": 0.1,
+   "writable": false,
+   "periodS": 30,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "noise",
+   "addr": "hr:502",
+   "dataType": "uint16",
+   "scale": 0.1,
+   "writable": false,
+   "periodS": 30,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "pm25",
+   "addr": "hr:503",
+   "dataType": "uint16",
+   "scale": 1,
+   "writable": false,
+   "periodS": 30,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "pm10",
+   "addr": "hr:504",
+   "dataType": "uint16",
+   "scale": 1,
+   "writable": false,
+   "periodS": 30,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "pressure",
+   "addr": "hr:505",
+   "dataType": "uint16",
+   "scale": 0.1,
+   "writable": false,
+   "periodS": 30,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "windSpeed",
+   "addr": "hr:506",
+   "dataType": "uint16",
+   "scale": 0.1,
+   "writable": false,
+   "periodS": 30,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "windDir",
+   "addr": "hr:507",
+   "dataType": "uint16",
+   "scale": 1,
+   "writable": false,
+   "periodS": 30,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  }
+ ]
+}

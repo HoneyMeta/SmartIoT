@@ -1,0 +1,82 @@
+{
+ "key": "water_quality",
+ "name": "水质监测仪",
+ "category": "环境",
+ "desc": "多参数水质监测，标准 JSON 上报。",
+ "sort": 120,
+ "format": "smartiot.product.v1",
+ "product": {
+  "nodeType": "direct",
+  "transport": "mqtt",
+  "codec": "json",
+  "authMode": "device",
+  "offlineS": 180,
+  "network": "cell"
+ },
+ "tsl": {
+  "properties": [
+   {
+    "id": "ph",
+    "name": "pH",
+    "type": "float",
+    "digits": 2,
+    "min": 0,
+    "max": 14,
+    "chart": true,
+    "monitor": true
+   },
+   {
+    "id": "do",
+    "name": "溶解氧",
+    "type": "float",
+    "unit": "mg/L",
+    "digits": 2,
+    "chart": true,
+    "monitor": true
+   },
+   {
+    "id": "ec",
+    "name": "电导率",
+    "type": "int",
+    "unit": "μS/cm",
+    "chart": true
+   },
+   {
+    "id": "turbidity",
+    "name": "浊度",
+    "type": "float",
+    "unit": "NTU",
+    "digits": 1,
+    "chart": true,
+    "monitor": true
+   },
+   {
+    "id": "nh3n",
+    "name": "氨氮",
+    "type": "float",
+    "unit": "mg/L",
+    "digits": 2,
+    "chart": true
+   },
+   {
+    "id": "temp",
+    "name": "水温",
+    "type": "float",
+    "unit": "℃",
+    "digits": 1,
+    "chart": true
+   },
+   {
+    "id": "level",
+    "name": "液位",
+    "type": "float",
+    "unit": "m",
+    "digits": 2
+   }
+  ],
+  "services": [],
+  "events": []
+ },
+ "scripts": [],
+ "points": []
+}

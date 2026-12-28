@@ -1,0 +1,64 @@
+{
+ "key": "smart_light",
+ "name": "调光灯",
+ "category": "家居",
+ "desc": "亮度、色温可调的灯具。",
+ "sort": 30,
+ "format": "smartiot.product.v1",
+ "product": {
+  "nodeType": "direct",
+  "transport": "mqtt",
+  "codec": "json",
+  "authMode": "device",
+  "offlineS": 180,
+  "network": "wifi"
+ },
+ "tsl": {
+  "properties": [
+   {
+    "id": "sw",
+    "name": "开关",
+    "type": "bool",
+    "write": true,
+    "monitor": true,
+    "trueName": "开",
+    "falseName": "关"
+   },
+   {
+    "id": "bright",
+    "name": "亮度",
+    "type": "int",
+    "unit": "%",
+    "min": 1,
+    "max": 100,
+    "write": true,
+    "monitor": true
+   },
+   {
+    "id": "ct",
+    "name": "色温",
+    "type": "int",
+    "unit": "K",
+    "min": 2700,
+    "max": 6500,
+    "write": true
+   },
+   {
+    "id": "scene",
+    "name": "模式",
+    "type": "enum",
+    "enum": {
+     "0": "手动",
+     "1": "阅读",
+     "2": "睡眠",
+     "3": "会客"
+    },
+    "write": true
+   }
+  ],
+  "services": [],
+  "events": []
+ },
+ "scripts": [],
+ "points": []
+}

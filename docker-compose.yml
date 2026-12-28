@@ -1,0 +1,43 @@
+# SmartIoT 和 PostgreSQL。先把 .env.example 复制成 .env 并填好。
+# SmartIoT with PostgreSQL. Copy .env.example to .env and fill it in first.
+name: smartiot
+services:
+  smartiot:
+    build:
+      context: .
+      args:
+        GOPROXY: ${GOPROXY:-https://proxy.golang.org,direct}
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org}
+    image: smartiot:0.1.0
+    restart: always
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      SMARTIOT_URL: ${URL:-}
+      SMARTIOT_SECRET: ${SECRET:?set SECRET in .env}
+      SMARTIOT_DB_DRIVER: postgres
+      SMARTIOT_DB_DSN: postgres://smartiot:${DB_PASSWORD:?set DB_PASSWORD in .env}@db:5432/smartiot
+    ports:
+      - "${PORT:-8080}:8080"
+      - "1883:1883"
+      - "8083:8083"
+    volumes:
+      - data:/data
+    ulimits:
+      nofile: 200000
+    logging: &log { driver: json-file, options: { max-size: 20m, max-file: "5" } }
+  db:
+    image: postgres:17-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: smartiot
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: smartiot
+    volumes:
+      - db:/var/lib/postgresql/data
+    shm_size: 256m
+    healthcheck: { test: pg_isready -U smartiot, interval: 5s, timeout: 3s, retries: 30 }
+    logging: *log
+volumes:
+  data:
+  db:

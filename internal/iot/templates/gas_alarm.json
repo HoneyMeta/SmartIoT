@@ -1,0 +1,93 @@
+{
+ "key": "gas_alarm",
+ "name": "可燃气体报警器",
+ "category": "安全",
+ "desc": "燃气泄漏报警，可联动切断阀。",
+ "sort": 140,
+ "format": "smartiot.product.v1",
+ "product": {
+  "nodeType": "direct",
+  "transport": "mqtt",
+  "codec": "json",
+  "authMode": "device",
+  "offlineS": 90000,
+  "network": "nb"
+ },
+ "tsl": {
+  "properties": [
+   {
+    "id": "lel",
+    "name": "气体浓度",
+    "type": "float",
+    "unit": "%LEL",
+    "digits": 1,
+    "min": 0,
+    "max": 100,
+    "chart": true,
+    "monitor": true
+   },
+   {
+    "id": "state",
+    "name": "状态",
+    "type": "enum",
+    "enum": {
+     "0": "正常",
+     "1": "预热",
+     "2": "报警",
+     "3": "传感器故障",
+     "4": "传感器寿命到期"
+    },
+    "monitor": true
+   },
+   {
+    "id": "valve",
+    "name": "切断阀",
+    "type": "bool",
+    "write": true,
+    "trueName": "打开",
+    "falseName": "关闭"
+   },
+   {
+    "id": "rssi",
+    "name": "信号强度",
+    "type": "int",
+    "unit": "dBm"
+   }
+  ],
+  "services": [
+   {
+    "id": "mute",
+    "name": "消音",
+    "input": []
+   },
+   {
+    "id": "selfTest",
+    "name": "自检",
+    "input": []
+   }
+  ],
+  "events": [
+   {
+    "id": "leak",
+    "name": "燃气泄漏",
+    "level": "fault",
+    "output": [
+     {
+      "id": "lel",
+      "name": "气体浓度",
+      "type": "float",
+      "unit": "%LEL",
+      "digits": 1
+     }
+    ]
+   },
+   {
+    "id": "test",
+    "name": "自检按钮按下",
+    "level": "info"
+   }
+  ]
+ },
+ "scripts": [],
+ "points": []
+}

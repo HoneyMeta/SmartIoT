@@ -1,0 +1,80 @@
+{
+ "key": "air_con",
+ "name": "空调控制器",
+ "category": "家居",
+ "desc": "红外或线控空调控制器。",
+ "sort": 50,
+ "format": "smartiot.product.v1",
+ "product": {
+  "nodeType": "direct",
+  "transport": "mqtt",
+  "codec": "json",
+  "authMode": "device",
+  "offlineS": 180,
+  "network": "wifi"
+ },
+ "tsl": {
+  "properties": [
+   {
+    "id": "sw",
+    "name": "开关",
+    "type": "bool",
+    "write": true,
+    "monitor": true,
+    "trueName": "开",
+    "falseName": "关"
+   },
+   {
+    "id": "mode",
+    "name": "模式",
+    "type": "enum",
+    "enum": {
+     "0": "自动",
+     "1": "制冷",
+     "2": "除湿",
+     "3": "送风",
+     "4": "制热"
+    },
+    "write": true,
+    "monitor": true
+   },
+   {
+    "id": "target",
+    "name": "设定温度",
+    "type": "float",
+    "unit": "℃",
+    "digits": 1,
+    "min": 16,
+    "max": 30,
+    "step": 0.5,
+    "write": true,
+    "monitor": true
+   },
+   {
+    "id": "room",
+    "name": "室内温度",
+    "type": "float",
+    "unit": "℃",
+    "digits": 1,
+    "chart": true,
+    "monitor": true
+   },
+   {
+    "id": "fan",
+    "name": "风速",
+    "type": "enum",
+    "enum": {
+     "0": "自动",
+     "1": "低",
+     "2": "中",
+     "3": "高"
+    },
+    "write": true
+   }
+  ],
+  "services": [],
+  "events": []
+ },
+ "scripts": [],
+ "points": []
+}

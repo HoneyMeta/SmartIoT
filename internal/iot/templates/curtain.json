@@ -1,0 +1,60 @@
+{
+ "key": "curtain",
+ "name": "电动窗帘",
+ "category": "家居",
+ "desc": "电机窗帘，按开合度控制。",
+ "sort": 40,
+ "format": "smartiot.product.v1",
+ "product": {
+  "nodeType": "direct",
+  "transport": "mqtt",
+  "codec": "json",
+  "authMode": "device",
+  "offlineS": 180,
+  "network": "wifi"
+ },
+ "tsl": {
+  "properties": [
+   {
+    "id": "pos",
+    "name": "开合度",
+    "type": "int",
+    "unit": "%",
+    "min": 0,
+    "max": 100,
+    "write": true,
+    "monitor": true
+   },
+   {
+    "id": "motion",
+    "name": "动作",
+    "type": "enum",
+    "enum": {
+     "0": "停止",
+     "1": "打开中",
+     "2": "关闭中"
+    }
+   }
+  ],
+  "services": [
+   {
+    "id": "open",
+    "name": "打开",
+    "input": []
+   },
+   {
+    "id": "close",
+    "name": "关闭",
+    "input": []
+   },
+   {
+    "id": "stop",
+    "name": "停止",
+    "input": []
+   }
+  ],
+  "events": []
+ },
+ "scripts": [],
+ "points": []
+}

@@ -1,0 +1,83 @@
+/* Ink and honey: a dark petrol frame, white work sheets, one warm accent. Numbers are set in Barlow, a face made for signs. */
+:root {
+  --ink: #10212b; --ink-2: #183240; --ink-line: #24404f; --ink-text: #a9bcc6;
+  --honey: #f2a31b; --honey-soft: #fdf1da;
+  --bg: #f1f4f4; --panel: #fff; --panel-2: #f7f9f9; --line: #dfe6e6; --text: #1a2a33; --dim: #5f727d; --faint: #93a3ac;
+  --on: #1b9a5e; --off: #8a9aa3; --never: #c3cdd1; --info: #2f7fb5; --warn: #d99100; --bad: #d63d2c; --hot: #e4681c;
+  --num: 'Barlow Semi Condensed', 'Barlow', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --mono: 'Cascadia Mono', 'JetBrains Mono', Consolas, 'SF Mono', Menlo, monospace;
+  --shade: 0 10px 30px rgb(16 33 43 / 12%);
+
+  --el-font-family: 'Barlow', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --el-color-primary: #0f6c8c; --mix: white; --el-color-success: #1b9a5e; --el-color-warning: #d99100; --el-color-danger: #d63d2c; --el-color-info: #6d808a;
+  --el-text-color-primary: var(--text); --el-text-color-regular: #33454f; --el-text-color-secondary: var(--dim); --el-text-color-placeholder: var(--faint);
+  --el-border-color: #d3dcdd; --el-border-color-light: var(--line); --el-border-color-lighter: #e8eded; --el-fill-color-light: #f3f6f6; --el-fill-color-lighter: #f8fafa;
+  --el-border-radius-base: 6px; --el-bg-color-page: var(--bg);
+}
+:root, html.dark {
+  --el-color-primary-light-3: color-mix(in srgb, var(--el-color-primary) 70%, var(--mix)); --el-color-primary-light-5: color-mix(in srgb, var(--el-color-primary) 50%, var(--mix));
+  --el-color-primary-light-7: color-mix(in srgb, var(--el-color-primary) 30%, var(--mix)); --el-color-primary-light-8: color-mix(in srgb, var(--el-color-primary) 20%, var(--mix));
+  --el-color-primary-light-9: color-mix(in srgb, var(--el-color-primary) 9%, var(--mix)); --el-color-primary-dark-2: color-mix(in srgb, var(--el-color-primary) 82%, black);
+}
+html.dark {
+  --mix: #11212a; --bg: #0b161c; --panel: #11212a; --panel-2: #152832; --line: #203641; --text: #dfe8ec; --dim: #90a4ae; --faint: #627781; --never: #3c505a;
+  --ink: #081116; --ink-2: #11212a; --ink-line: #1b2f39; --honey-soft: #33280f; --on: #35b878; --info: #57a5d8; --warn: #e6a82c; --bad: #ec6657; --shade: 0 10px 30px rgb(0 0 0 / 45%);
+  --el-color-primary: #3aa3c6; --el-bg-color: #11212a; --el-bg-color-overlay: #152832; --el-bg-color-page: var(--bg);
+  --el-text-color-regular: #c3d1d7; --el-border-color: #2b4450; --el-border-color-light: #203641; --el-border-color-lighter: #1b2f39;
+  --el-fill-color: #1b303b; --el-fill-color-light: #172a34; --el-fill-color-lighter: #142630; --el-fill-color-blank: #0f1e26;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 14px/1.55 var(--el-font-family); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+a { color: var(--el-color-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4, p { margin: 0; }
+code, .mono { font-family: var(--mono); font-size: 12.5px; }
+pre { margin: 0; font-family: var(--mono); font-size: 12.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-all; }
+:focus-visible { outline: 2px solid var(--honey); outline-offset: 1px; }
+input:focus-visible, textarea:focus-visible, .el-select__wrapper:focus-visible, .cm-content:focus-visible { outline: none; }
+::selection { background: color-mix(in srgb, var(--honey) 40%, transparent); }
+
+.page { padding: 18px 22px 28px; max-width: 1920px; margin: 0 auto; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.pad { padding: 16px 18px; }
+.row { display: flex; align-items: center; gap: 10px; }
+.wrap { flex-wrap: wrap; }
+.grow { flex: 1; min-width: 0; }
+.dim { color: var(--dim); }
+.small { font-size: 12.5px; }
+.cut { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.right { text-align: right; }
+.big { font: 600 26px/1.15 var(--num); }
+.head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; min-height: 28px; }
+.head h3 { font-size: 15px; font-weight: 600; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 7px 18px; }
+.kv > :nth-child(odd) { color: var(--dim); }
+.link { background: none; border: 0; padding: 0; color: var(--el-color-primary); font: inherit; cursor: pointer; text-align: left; }
+.link:hover { text-decoration: underline; }
+.lead { color: var(--dim); margin-bottom: 12px; }
+.empty { padding: 40px 16px; text-align: center; color: var(--dim); }
+
+/* Element Plus, brought into line */
+.el-table { --el-table-header-bg-color: var(--panel); --el-table-header-text-color: var(--dim); --el-table-row-hover-bg-color: var(--panel-2); --el-table-border-color: var(--el-border-color-lighter);
+  --el-table-tr-bg-color: var(--panel); --el-table-bg-color: var(--panel); font-size: 13.5px; }
+.el-table th.el-table__cell { font-weight: 500; font-size: 12.5px; }
+.el-table .el-table__cell { padding: 9px 0; }
+.el-table--small .el-table__cell { padding: 5px 0; }
+.el-drawer__header { margin-bottom: 0; padding: 16px 20px; border-bottom: 1px solid var(--line); color: var(--text); font-weight: 600; }
+.el-drawer__footer { border-top: 1px solid var(--line); padding: 12px 20px; }
+.el-dialog { border-radius: 10px; }
+.el-form-item__label { color: var(--text); font-size: 13.5px; }
+.el-form--label-top .el-form-item { margin-bottom: 16px; }
+.el-form--label-top .el-form-item .el-form-item__label { margin-bottom: 5px; line-height: 20px; height: auto; }
+.el-button + .el-button { margin-left: 8px; }
+.el-tabs__item { font-size: 14px; }
+.el-tag { border-radius: 4px; }
+.el-input-number { width: 100%; }
+.el-input-number .el-input__inner { text-align: left; }
+.el-date-editor.el-input, .el-date-editor.el-input__wrapper { width: 100%; }
+.hint { font-size: 12.5px; line-height: 1.5; color: var(--dim); margin-top: 4px; }
+
+@media (max-width: 720px) { .page { padding: 12px; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

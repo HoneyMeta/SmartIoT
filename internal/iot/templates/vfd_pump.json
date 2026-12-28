@@ -1,0 +1,142 @@
+{
+ "key": "vfd_pump",
+ "name": "变频水泵（Modbus）",
+ "category": "工业",
+ "desc": "变频器控制的水泵。寄存器地址为示例，请按变频器说明书核对。",
+ "sort": 110,
+ "format": "smartiot.product.v1",
+ "product": {
+  "nodeType": "direct",
+  "transport": "modbus",
+  "codec": "points",
+  "authMode": "device",
+  "offlineS": 180,
+  "network": "rs485"
+ },
+ "tsl": {
+  "properties": [
+   {
+    "id": "run",
+    "name": "启停",
+    "type": "bool",
+    "write": true,
+    "monitor": true,
+    "trueName": "运行",
+    "falseName": "停止"
+   },
+   {
+    "id": "freqSet",
+    "name": "设定频率",
+    "type": "float",
+    "unit": "Hz",
+    "min": 0,
+    "max": 50,
+    "digits": 2,
+    "write": true,
+    "monitor": true
+   },
+   {
+    "id": "freq",
+    "name": "输出频率",
+    "type": "float",
+    "unit": "Hz",
+    "digits": 2,
+    "chart": true,
+    "monitor": true
+   },
+   {
+    "id": "current",
+    "name": "输出电流",
+    "type": "float",
+    "unit": "A",
+    "digits": 1,
+    "chart": true
+   },
+   {
+    "id": "pressure",
+    "name": "出口压力",
+    "type": "float",
+    "unit": "MPa",
+    "digits": 3,
+    "chart": true,
+    "monitor": true
+   },
+   {
+    "id": "fault",
+    "name": "故障代码",
+    "type": "int"
+   }
+  ],
+  "services": [],
+  "events": []
+ },
+ "scripts": [],
+ "points": [
+  {
+   "ident": "run",
+   "addr": "coil:0",
+   "dataType": "bool",
+   "scale": 1,
+   "writable": true,
+   "periodS": 5,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "freqSet",
+   "addr": "hr:1",
+   "dataType": "uint16",
+   "scale": 0.01,
+   "writable": true,
+   "periodS": 30,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "freq",
+   "addr": "hr:100",
+   "dataType": "uint16",
+   "scale": 0.01,
+   "writable": false,
+   "periodS": 5,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "current",
+   "addr": "hr:101",
+   "dataType": "uint16",
+   "scale": 0.1,
+   "writable": false,
+   "periodS": 5,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "pressure",
+   "addr": "hr:102",
+   "dataType": "uint16",
+   "scale": 0.001,
+   "writable": false,
+   "periodS": 5,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  },
+  {
+   "ident": "fault",
+   "addr": "hr:103",
+   "dataType": "uint16",
+   "scale": 1,
+   "writable": false,
+   "periodS": 5,
+   "byteOrder": "ABCD",
+   "bit": -1,
+   "enabled": true
+  }
+ ]
+}

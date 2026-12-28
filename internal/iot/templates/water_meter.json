@@ -1,0 +1,83 @@
+{
+ "key": "water_meter",
+ "name": "NB 水表",
+ "category": "能源",
+ "desc": "电池供电，隔段时间上报一次，用 CoAP 或 HTTP 接入。",
+ "sort": 90,
+ "format": "smartiot.product.v1",
+ "product": {
+  "nodeType": "direct",
+  "transport": "coap",
+  "codec": "json",
+  "authMode": "device",
+  "offlineS": 172800,
+  "network": "nb"
+ },
+ "tsl": {
+  "properties": [
+   {
+    "id": "total",
+    "name": "累计流量",
+    "type": "float",
+    "unit": "m³",
+    "digits": 3,
+    "chart": true,
+    "monitor": true
+   },
+   {
+    "id": "flow",
+    "name": "瞬时流量",
+    "type": "float",
+    "unit": "m³/h",
+    "digits": 3
+   },
+   {
+    "id": "valve",
+    "name": "阀门",
+    "type": "bool",
+    "write": true,
+    "monitor": true,
+    "trueName": "开",
+    "falseName": "关"
+   },
+   {
+    "id": "battery",
+    "name": "电池电压",
+    "type": "float",
+    "unit": "V",
+    "digits": 2,
+    "monitor": true
+   },
+   {
+    "id": "rssi",
+    "name": "信号强度",
+    "type": "int",
+    "unit": "dBm"
+   }
+  ],
+  "services": [],
+  "events": [
+   {
+    "id": "leak",
+    "name": "疑似漏水",
+    "level": "warn",
+    "output": [
+     {
+      "id": "flow",
+      "name": "瞬时流量",
+      "type": "float",
+      "unit": "m³/h",
+      "digits": 1
+     }
+    ]
+   },
+   {
+    "id": "magnet",
+    "name": "磁场干扰",
+    "level": "warn"
+   }
+  ]
+ },
+ "scripts": [],
+ "points": []
+}

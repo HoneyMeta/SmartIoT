@@ -1,0 +1,19 @@
+name: 设备接入结果 / Device report
+description: 接了真实设备，无论成不成功 / You connected a real device, whether it worked or not
+body:
+  - type: input
+    id: model
+    attributes: { label: 设备厂家和型号 / Maker and model }
+    validations: { required: true }
+  - type: input
+    id: protocol
+    attributes: { label: 接入方式 / Protocol, placeholder: MQTT、HTTP、TCP、UDP、Modbus TCP、Modbus RTU }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: SmartIoT 版本和系统 / Version and operating system }
+    validations: { required: true }
+  - type: textarea
+    id: result
+    attributes: { label: 结果 / Result, description: 能用的请写测了什么；不能用的请贴“报文与调试”里的内容，注意去掉密钥。Please remove secrets from logs. }
+    validations: { required: true }

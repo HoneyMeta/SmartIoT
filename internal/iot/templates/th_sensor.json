@@ -1,0 +1,68 @@
+{
+ "key": "th_sensor",
+ "name": "温湿度传感器",
+ "category": "环境",
+ "desc": "Wi-Fi 或 4G 温湿度传感器，用平台标准 JSON 上报。",
+ "sort": 10,
+ "format": "smartiot.product.v1",
+ "product": {
+  "nodeType": "direct",
+  "transport": "mqtt",
+  "codec": "json",
+  "authMode": "device",
+  "offlineS": 180,
+  "network": "wifi"
+ },
+ "tsl": {
+  "properties": [
+   {
+    "id": "temp",
+    "name": "温度",
+    "type": "float",
+    "unit": "℃",
+    "digits": 1,
+    "min": -40,
+    "max": 125,
+    "chart": true,
+    "monitor": true
+   },
+   {
+    "id": "hum",
+    "name": "湿度",
+    "type": "float",
+    "unit": "%RH",
+    "digits": 1,
+    "min": 0,
+    "max": 100,
+    "chart": true,
+    "monitor": true
+   },
+   {
+    "id": "battery",
+    "name": "电量",
+    "type": "int",
+    "unit": "%"
+   },
+   {
+    "id": "rssi",
+    "name": "信号强度",
+    "type": "int",
+    "unit": "dBm"
+   },
+   {
+    "id": "reportS",
+    "name": "上报间隔",
+    "type": "int",
+    "unit": "秒",
+    "min": 5,
+    "max": 86400,
+    "write": true,
+    "history": false
+   }
+  ],
+  "services": [],
+  "events": []
+ },
+ "scripts": [],
+ "points": []
+}

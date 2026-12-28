@@ -1,0 +1,15 @@
+name: 问题 / Bug
+description: 哪里不对 / Something does not work
+body:
+  - type: input
+    id: version
+    attributes: { label: SmartIoT 版本、系统和数据库 / Version, operating system and database }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: 怎样重现 / Steps to reproduce }
+    validations: { required: true }
+  - type: textarea
+    id: seen
+    attributes: { label: 看到了什么，本来应该怎样 / What happened and what you expected, description: 可以附上 data/logs 里的日志，注意去掉密钥。Please remove secrets from logs. }
+    validations: { required: true }

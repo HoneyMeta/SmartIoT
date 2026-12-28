@@ -1,0 +1,64 @@
+{
+ "key": "dtu_script",
+ "name": "私有协议设备（脚本示例）",
+ "category": "示例",
+ "desc": "TCP 接入，自定义二进制报文。脚本带注释，照着改就能接自己的设备。",
+ "sort": 220,
+ "format": "smartiot.product.v1",
+ "product": {
+  "nodeType": "direct",
+  "transport": "tcp",
+  "codec": "script",
+  "authMode": "none",
+  "offlineS": 180,
+  "network": "cell"
+ },
+ "tsl": {
+  "properties": [
+   {
+    "id": "temp",
+    "name": "温度",
+    "type": "float",
+    "unit": "℃",
+    "digits": 1,
+    "chart": true,
+    "monitor": true
+   },
+   {
+    "id": "hum",
+    "name": "湿度",
+    "type": "float",
+    "unit": "%RH",
+    "digits": 1,
+    "chart": true,
+    "monitor": true
+   },
+   {
+    "id": "sw",
+    "name": "开关",
+    "type": "bool",
+    "write": true,
+    "monitor": true,
+    "trueName": "开",
+    "falseName": "关"
+   }
+  ],
+  "services": [],
+  "events": [
+   {
+    "id": "door",
+    "name": "开门",
+    "level": "warn"
+   }
+  ]
+ },
+ "scripts": [
+  {
+   "name": "示例脚本",
+   "kind": "codec",
+   "active": true,
+   "code": "// 报文格式：AA 55 | 长度 1 | 命令 1 | 数据 | 校验 1（前面所有字节相加取低 8 位）\n// 命令 01 上报：温度 2 字节（0.1 ℃，有符号）、湿度 2 字节（0.1 %）、开关 1 字节\n// 命令 02 开门事件\n// 命令 81 对开关指令的回复：结果 1 字节，0 表示成功\n\nfunction decode(b, ctx) {\n  if (b.length < 5 || b[0] != 0xAA || b[1] != 0x55) return null;      // 不是我们的报文\n  if (sum8(b.slice(0, -1)) != b[b.length - 1]) return null;            // 校验不对\n  switch (b[3]) {\n    case 0x01:\n      return { props: { temp: i16(b, 4) / 10, hum: u16(b, 6) / 10, sw: b[8] == 1 }, answer: frame(0x01, [0]) };\n    case 0x02:\n      return { event: \"door\", data: {} };\n    case 0x81:\n      return { reply: { ok: b[4] == 0 } };\n  }\n  return null;\n}\n\n// cmd.kind 是 property（设置属性）或 service（调用功能），cmd.params 是参数\nfunction encode(cmd, ctx) {\n  if (cmd.kind == \"property\" && cmd.params.sw !== undefined) return frame(0x81, [cmd.params.sw ? 1 : 0]);\n  throw new Error(\"不支持这个指令\");\n}\n\nfunction frame(cmd, data) {\n  var b = [0xAA, 0x55, data.length, cmd].concat(data);\n  return b.concat([sum8(b)]);\n}\n"
+  }
+ ],
+ "points": []
+}

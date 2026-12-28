@@ -1,0 +1,52 @@
+{
+ "key": "level_meter",
+ "name": "液位计",
+ "category": "环境",
+ "desc": "投入式或超声波液位计，用标准 JSON 上报。量程请按水箱实际高度修改。",
+ "sort": 130,
+ "format": "smartiot.product.v1",
+ "product": {
+  "nodeType": "direct",
+  "transport": "mqtt",
+  "codec": "json",
+  "authMode": "device",
+  "offlineS": 180,
+  "network": "cell"
+ },
+ "tsl": {
+  "properties": [
+   {
+    "id": "level",
+    "name": "液位",
+    "type": "float",
+    "unit": "m",
+    "min": 0,
+    "max": 5,
+    "digits": 2,
+    "chart": true,
+    "monitor": true
+   },
+   {
+    "id": "percent",
+    "name": "水位",
+    "type": "float",
+    "unit": "%",
+    "digits": 1,
+    "min": 0,
+    "max": 100,
+    "chart": true,
+    "monitor": true
+   },
+   {
+    "id": "rssi",
+    "name": "信号强度",
+    "type": "int",
+    "unit": "dBm"
+   }
+  ],
+  "services": [],
+  "events": []
+ },
+ "scripts": [],
+ "points": []
+}

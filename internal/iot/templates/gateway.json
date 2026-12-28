@@ -1,0 +1,80 @@
+{
+ "key": "gateway",
+ "name": "通用网关",
+ "category": "网关",
+ "desc": "自研或第三方的网关，用平台标准 JSON 上报自己和子设备。子设备另建产品，在网关详情里添加。",
+ "sort": 150,
+ "format": "smartiot.product.v1",
+ "product": {
+  "nodeType": "gateway",
+  "transport": "mqtt",
+  "codec": "json",
+  "authMode": "device",
+  "offlineS": 180,
+  "network": "eth",
+  "config": {
+   "subPrefix": "true"
+  }
+ },
+ "tsl": {
+  "properties": [
+   {
+    "id": "cpu",
+    "name": "CPU 占用",
+    "type": "float",
+    "unit": "%",
+    "digits": 1,
+    "chart": true
+   },
+   {
+    "id": "mem",
+    "name": "内存占用",
+    "type": "float",
+    "unit": "%",
+    "digits": 1,
+    "chart": true
+   },
+   {
+    "id": "disk",
+    "name": "磁盘占用",
+    "type": "float",
+    "unit": "%",
+    "digits": 1
+   },
+   {
+    "id": "uptime",
+    "name": "运行时间",
+    "type": "int",
+    "unit": "秒",
+    "history": false
+   },
+   {
+    "id": "queue",
+    "name": "待补传条数",
+    "type": "int",
+    "unit": "条"
+   },
+   {
+    "id": "rssi",
+    "name": "信号强度",
+    "type": "int",
+    "unit": "dBm"
+   }
+  ],
+  "services": [
+   {
+    "id": "reboot",
+    "name": "重启",
+    "input": []
+   },
+   {
+    "id": "scan",
+    "name": "搜索子设备",
+    "input": []
+   }
+  ],
+  "events": []
+ },
+ "scripts": [],
+ "points": []
+}
