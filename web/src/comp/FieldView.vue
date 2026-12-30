@@ -25,7 +25,7 @@ const dict = computed(() => S.dicts[p.field.name]?.find((o) => o.value === p.val
   <el-image v-else-if="kind === 'image' && value" :src="value" fit="cover" style="width: 40px; height: 40px; border-radius: 6px" :preview-src-list="[value]" preview-teleported />
   <div v-else-if="kind === 'images'" class="row wrap"><el-image v-for="(u, i) in value || []" :key="u" :src="u" fit="cover" style="width: 60px; height: 60px; border-radius: 6px" :preview-src-list="value" :initial-index="i" preview-teleported /></div>
   <span v-else-if="kind === 'color' && value" class="row"><i :style="{ background: value }" class="chip" />{{ value }}</span>
-  <template v-else-if="kind === 'json' || kind === 'secretjson' || kind === 'code'"><pre v-if="full && value">{{ pretty(value) }}</pre><code v-else-if="value">{{ typeof value === 'string' ? value : JSON.stringify(value) }}</code></template>
+  <template v-else-if="kind === 'json' || kind === 'secretjson' || kind === 'secretmap' || kind === 'code'"><pre v-if="full && value">{{ pretty(value) }}</pre><code v-else-if="value">{{ typeof value === 'string' ? value : JSON.stringify(value) }}</code></template>
   <a v-else-if="kind === 'file' && value" :href="value" target="_blank" rel="noopener">{{ $t('下载') }}</a>
   <ul v-else-if="kind === 'lines'" class="lines"><li v-for="l in value || []" :key="l">{{ l }}</li></ul>
   <template v-else>{{ dict ?? value }}</template>

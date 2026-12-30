@@ -13,7 +13,7 @@ const slots = defineSlots<Record<string, (b: any) => any>>() // a slot that show
 const show = ref(false), id = ref(0), model = reactive<Row>({}), refs = ref<any>({})
 let before = '{}'
 
-const wide = new Set(['textarea', 'json', 'secretjson', 'code', 'refs', 'perms', 'lines', 'images', 'image', 'file', 'cron'])
+const wide = new Set(['textarea', 'json', 'secretjson', 'secretmap', 'code', 'refs', 'perms', 'lines', 'images', 'image', 'file', 'cron'])
 const e = computed(() => ent(p.entity))
 const fields = computed(() => {
   const l = e.value.fields.filter((f) => !f.ro && (f.name !== 'deptId' || S.depts) && !p.hide?.includes(f.name) && (!p.only || p.only.includes(f.name)))
@@ -21,7 +21,7 @@ const fields = computed(() => {
 })
 const isWide = (f: Field) => wide.has(f.type) || f.name === 'name' || f.name === 'remark'
 
-const empty = (f: Field) => f.def ?? (f.type === 'bool' ? false : f.type === 'num' ? (f.ref ? undefined : 0) : f.type === 'time' ? null : ['refs', 'lines', 'images', 'perms'].includes(f.type) ? [] : ['json', 'secretjson'].includes(f.type) ? null : '')
+const empty = (f: Field) => f.def ?? (f.type === 'bool' ? false : f.type === 'num' ? (f.ref ? undefined : 0) : f.type === 'time' ? null : ['refs', 'lines', 'images', 'perms'].includes(f.type) ? [] : ['json', 'secretjson', 'secretmap'].includes(f.type) ? null : '')
 
 async function open(row?: Row | null, preset: Row = {}) {
   id.value = row?.id || 0

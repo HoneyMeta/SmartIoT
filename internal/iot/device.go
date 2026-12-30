@@ -827,15 +827,15 @@ func (s *Service) home(c *web.Ctx) (any, error) {
 		K string `json:"k"`
 		N int64  `json:"n"`
 	}
-	var states []kv
+	states := []kv{} // a query without rows leaves the list as it is, and a page expects a list
 	if err := dev().Select("state AS k, COUNT(*) AS n").Group("state").Scan(&states).Error; err != nil {
 		return nil, err
 	}
-	var products []struct {
+	products := []struct {
 		K int64 `json:"id"`
 		N int64 `json:"n"`
 		O int64 `json:"online"`
-	}
+	}{}
 	if err := dev().Select("product_id AS k, COUNT(*) AS n, SUM(CASE WHEN state = 'online' THEN 1 ELSE 0 END) AS o").Group("product_id").Order("n desc").Limit(10).Scan(&products).Error; err != nil {
 		return nil, err
 	}

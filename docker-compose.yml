@@ -8,7 +8,7 @@ services:
       args:
         GOPROXY: ${GOPROXY:-https://proxy.golang.org,direct}
         NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org}
-    image: smartiot:0.1.0
+    image: smartiot:0.1.1
     restart: always
     depends_on:
       db: { condition: service_healthy }

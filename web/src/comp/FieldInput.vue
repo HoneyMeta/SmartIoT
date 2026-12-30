@@ -5,6 +5,7 @@ import type { Row } from '../lib/api'
 import { opts, type Field } from '../lib/store'
 import Code from './Code.vue'
 import Cron from './Cron.vue'
+import Kv from './Kv.vue'
 import Lines from './Lines.vue'
 import Perms from './Perms.vue'
 import RefSelect from './RefSelect.vue'
@@ -24,6 +25,7 @@ const list = computed(() => opts(p.field.enum || ''))
   <el-date-picker v-else-if="field.type === 'time'" v-model="model" type="datetime" value-format="YYYY-MM-DDTHH:mm:ssZ" format="YYYY-MM-DD HH:mm" :disabled="disabled" />
   <el-input v-else-if="field.type === 'textarea'" v-model="model" type="textarea" :autosize="{ minRows: 3, maxRows: 14 }" :disabled="disabled" :maxlength="field.max || undefined" />
   <Code v-else-if="field.type === 'json' || field.type === 'secretjson'" v-model="model" json height="180px" :readonly="disabled" />
+  <Kv v-else-if="field.type === 'secretmap'" v-model="model" />
   <Code v-else-if="field.type === 'code'" v-model="model" height="320px" :readonly="disabled" />
   <Uploads v-else-if="field.type === 'image' || field.type === 'images' || field.type === 'file'" v-model="model" :kind="field.type" :disabled="disabled" />
   <Cron v-else-if="field.type === 'cron'" v-model="model" :optional="!field.req" />

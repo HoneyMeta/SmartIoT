@@ -1,5 +1,11 @@
 # 更新记录
 
+## 0.1.1（2026-12-30）
+
+- 修正：新安装的平台还没有设备时，首页空白并弹出“Cannot read properties of null”。
+
+Fixed: on a new installation without any device, the start page stayed empty and showed "Cannot read properties of null".
+
 ## 0.1.0（2026-12-28）
 
 第一个公开版本。

@@ -314,6 +314,17 @@ func (r *Registry) render(c *web.Ctx, e *Entity, items any) ([]map[string]any, m
 			case f.Type == "secretjson" && x[f.Name] != nil:
 				doc, _ := json.Marshal(x[f.Name])
 				x[f.Name] = json.RawMessage(secret.MaskJSON(doc))
+			}
+		}
+	}
+	if e.Extra != nil {
+		if err := e.Extra(c, rows); err != nil {
+			return nil, nil, err
+		}
+	}
+	for _, x := range rows { // after Extra: what it took out must not come back as a name
+		for _, f := range e.Fields {
+			switch {
 			case f.Ref != "" && f.Type == "refs":
 				l, _ := x[f.Name].([]any)
 				for _, v := range l {
@@ -335,11 +346,6 @@ func (r *Registry) render(c *web.Ctx, e *Entity, items any) ([]map[string]any, m
 			return nil, nil, err
 		}
 		refs[ref] = m
-	}
-	if e.Extra != nil {
-		if err := e.Extra(c, rows); err != nil {
-			return nil, nil, err
-		}
 	}
 	return rows, refs, nil
 }
@@ -759,7 +765,7 @@ func (r *Registry) diff(e *Entity, old, v any) []row {
 		if string(jx) == string(jy) {
 			continue
 		}
-		if f.Secret || f.Type == "secretjson" {
+		if f.Secret || f.Type == "secretjson" || f.Type == "secretmap" {
 			x, y = secret.Mask, secret.Mask
 		} else if len(jx)+len(jy) > 4000 {
 			x, y = "…", "…"

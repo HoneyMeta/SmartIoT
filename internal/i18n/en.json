@@ -824,6 +824,7 @@
  "未处理告警阈值应在 0 到 1000000 之间": "The open alert threshold must be between 0 and 1000000",
  "暂停重复提醒的未处理数": "Pause reminders at this open count",
  "本规则未处理告警达到该值时暂停重复提醒，0 表示不限": "Pause recurring reminders at this many open alerts for this rule. Set 0 for no limit.",
+ "请求头": "Headers",
  "邮箱格式不对": "The e-mail address is not valid",
  "没有绑定这个邮箱的账号，或者绑定了多个账号": "No account has this e-mail address, or more than one has it",
  "邮件和群消息用这种语言；页面按每个人自己的设置": "Language of e-mails and group messages; pages follow the setting of each user"

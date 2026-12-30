@@ -19,7 +19,7 @@ import (
 type Field struct {
 	Name   string `json:"name"`
 	Label  string `json:"label"`
-	Type   string `json:"type"` // str num bool time json textarea image images file files refs code cron color perms lines size secretjson
+	Type   string `json:"type"` // str num bool time json textarea image images file files refs code cron color perms lines size secretjson secretmap
 	Enum   string `json:"enum,omitempty"`
 	Ref    string `json:"ref,omitempty"`
 	Hint   string `json:"hint,omitempty"`

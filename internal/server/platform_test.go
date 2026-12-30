@@ -38,6 +38,22 @@ func TestPages(t *testing.T) {
 	}
 }
 
+// The first page after an installation: there is nothing to count yet, but a page still expects lists.
+func TestNothingYet(t *testing.T) {
+	r := boot(t)
+	for path, names := range map[string][]string{
+		"/api/home":        {"states", "products", "trend"},
+		"/api/alert/stats": {"levels", "left", "status", "devices", "days"},
+	} {
+		m := r.ok("GET", path, nil)
+		for _, n := range names {
+			if _, ok := m[n].([]any); !ok {
+				t.Errorf("%s: %s is %v", path, n, m[n])
+			}
+		}
+	}
+}
+
 // Every registered table must list, filter, sort, search and give a template without an SQL error on the database in use.
 func TestEveryEntity(t *testing.T) {
 	r := boot(t)

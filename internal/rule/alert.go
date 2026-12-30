@@ -624,10 +624,11 @@ func (s *Service) alertStats(c *web.Ctx) (any, error) {
 	if !ok {
 		from = time.Now().AddDate(0, 0, -30)
 	}
-	var levels, status []struct {
+	type kv struct {
 		K string `json:"k"`
 		N int64  `json:"n"`
 	}
+	levels, status, left := []kv{}, []kv{}, []kv{} // a query without rows leaves them as they are, and a page expects lists
 	q := func() *gorm.DB {
 		return s.CRUD.Query(c, e, c.DB().Model(&model.Alert{}), false).Where("created_at >= ?", from)
 	}
@@ -637,10 +638,10 @@ func (s *Service) alertStats(c *web.Ctx) (any, error) {
 	if err := q().Select("status AS k, COUNT(*) AS n").Group("status").Scan(&status).Error; err != nil {
 		return nil, err
 	}
-	var top []struct {
+	top := []struct {
 		K int64 `json:"id"`
 		N int64 `json:"n"`
-	}
+	}{}
 	if err := q().Select("device_id AS k, SUM(count_) AS n").Group("device_id").Order("n DESC").Limit(10).Scan(&top).Error; err != nil {
 		return nil, err
 	}
@@ -667,10 +668,6 @@ func (s *Service) alertStats(c *web.Ctx) (any, error) {
 		list = append(list, map[string]any{"day": k, "count": days[k]})
 	}
 	// What is still to be done, however old it is.
-	var left []struct {
-		K string `json:"k"`
-		N int64  `json:"n"`
-	}
 	if err := s.CRUD.Query(c, e, c.DB().Model(&model.Alert{}), false).Where("status IN ?", []string{"open", "doing", "recovered"}).Select("level_ AS k, COUNT(*) AS n").Group("level_").Scan(&left).Error; err != nil {
 		return nil, err
 	}

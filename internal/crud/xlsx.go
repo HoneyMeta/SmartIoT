@@ -19,7 +19,7 @@ const maxExport = 50000
 
 func (f *Field) exportable() bool {
 	switch f.Type {
-	case "json", "secretjson", "code", "perms", "image", "images", "file", "lines":
+	case "json", "secretjson", "secretmap", "code", "perms", "image", "images", "file", "lines":
 		return false
 	}
 	return !f.Secret
